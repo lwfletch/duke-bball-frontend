@@ -1,0 +1,172 @@
+/* Card flip scene */
+.card-scene {
+  width: 250px;
+  height: 380px;
+  perspective: 800px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-scene.is-flipped .card {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* FRONT */
+.card-front {
+  background: linear-gradient(160deg, #003087 0%, #001a52 100%);
+  color: #fff;
+  border: 2px solid #ffffff;
+}
+
+.card-image-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.card-image {
+  width: 100%;
+  height: 15rem;
+  object-fit: contain;
+  object-position: top center;
+}
+
+.card-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 8px 12px 4px;
+}
+
+.card-columns {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px 8px;
+  gap: 0;
+}
+
+.card-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.card-col-value {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.card-col-label {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.card-col-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0 8px;
+}
+
+.card-columns-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 6px;
+  padding-bottom: 10px;
+}
+
+/* BACK */
+.card-back {
+  background: linear-gradient(160deg, #001a52 0%, #003087 100%);
+  color: #fff;
+  border: 2px solid #ffffff;
+  transform: rotateY(180deg);
+}
+
+.card-back-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px 2px;
+}
+
+.card-back-header .card-name {
+  font-size: 13px;
+  padding: 0;
+}
+
+.card-jersey {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.card-back-season {
+  text-align: center;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 4px;
+  padding: 0 10px 10px;
+  flex: 1;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 5px 2px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
